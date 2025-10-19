@@ -1,281 +1,249 @@
-<!DOCTYPE html> 
-<html lang="id"> 
-<head> 
-  <meta charset="UTF-8" /> 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
-  <title>Portofolio | Siti Triyana</title> 
-  <style> 
-    :root { 
-      --primary: #06b6d4; 
-      --secondary: #0f172a; 
-      --bg: #f9fafb; 
-      --text: #1e293b; 
-    } 
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio | Siti Triyana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <style>
+      :root {
+        --pink-muda: #f8c8dc;
+        --biru-muda: #b3e5fc;
+        --beige: #f5f5dc;
+        --text-dark: #333;
+        --text-light: #555;
+      }
 
-    @media (prefers-color-scheme: dark) { 
-      :root { 
-        --bg: #0f172a; 
-        --text: #f1f5f9; 
-        --secondary: #1e293b; 
-      } 
-    } 
+      body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, var(--pink-muda), var(--biru-muda), var(--beige));
+        color: var(--text-dark);
+        scroll-behavior: smooth;
+      }
 
-    body { 
-      font-family: "Inter", sans-serif; 
-      margin: 0; 
-      padding: 0; 
-      background-color: var(--bg); 
-      color: var(--text); 
-      line-height: 1.6; 
-    } 
+      header {
+        background-color: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(6px);
+        text-align: center;
+        padding: 1.2rem 0;
+        border-radius: 0 0 25px 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
 
-    header { 
-      background: linear-gradient(135deg, var(--primary), #3b82f6); 
-      color: white; 
-      padding: 2rem 1rem; 
-      text-align: center; 
-      position: sticky; 
-      top: 0; 
-      z-index: 50; 
-    } 
+      header h1 {
+        margin: 0.2rem;
+        font-size: 1.8rem;
+        color: var(--text-dark);
+      }
 
-    header h1 { 
-      margin: 0 0 1rem 0; 
-      font-size: 1.8rem; 
-    } 
+      nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+      }
 
-    nav ul { 
-      list-style: none; 
-      padding: 0; 
-      display: flex; 
-      justify-content: center; 
-      gap: 1.5rem; 
-      flex-wrap: wrap; 
-      margin: 0; 
-    } 
+      nav a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
 
-    nav a { 
-      color: white; 
-      text-decoration: none; 
-      font-weight: 600; 
-      transition: color 0.3s ease; 
-    } 
+      nav a:hover {
+        color: #ff69b4;
+        border-bottom: 2px solid #ff69b4;
+      }
 
-    nav a:hover { 
-      color: #facc15; 
-    } 
+      #hero {
+        text-align: center;
+        padding: 3rem 1rem;
+        background-color: rgba(255, 255, 255, 0.6);
+        margin: 2rem auto;
+        border-radius: 20px;
+        width: 85%;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
 
-    main { 
-      max-width: 1100px; 
-      margin: 2rem auto; 
-      padding: 1rem; 
-    } 
+      #hero img {
+        border: 5px solid var(--pink-muda);
+        border-radius: 50%;
+        transition: transform 0.4s ease;
+      }
 
-    section { 
-      margin-bottom: 4rem; 
-    } 
+      #hero img:hover {
+        transform: scale(1.05);
+      }
 
-    h2 { 
-      margin-bottom: 1rem; 
-      font-size: 1.6rem; 
-      color: var(--primary); 
-    } 
+      #hero figcaption {
+        margin-top: 1rem;
+        font-style: italic;
+        color: var(--text-light);
+      }
 
-    /* Hero */ 
-    #hero { 
-      text-align: center; 
-    } 
+      section {
+        padding: 2rem 10%;
+      }
 
-    #hero img { 
-      max-width: 100%; 
-      border-radius: 1rem; 
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); 
-    } 
+      h2 {
+        text-align: center;
+        color: var(--text-dark);
+        border-bottom: 3px solid var(--biru-muda);
+        display: inline-block;
+        margin-bottom: 1.5rem;
+      }
 
-    #hero figcaption { 
-      margin-top: 1rem; 
-      font-style: italic; 
-    } 
+      article, aside {
+        background-color: rgba(255, 255, 255, 0.7);
+        border-radius: 15px;
+        padding: 1.2rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 1rem;
+      }
 
-    /* Tentang */ 
-    #tentang p { 
-      margin-bottom: 1rem; 
-    } 
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
 
-    aside { 
-      background-color: var(--secondary); 
-      color: white; 
-      padding: 1rem; 
-      border-radius: 0.75rem; 
-      margin-top: 1.5rem; 
-    } 
+      .project-item {
+        background-color: rgba(255, 255, 255, 0.8);
+        border-radius: 15px;
+        text-align: center;
+        padding: 1rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
 
-    /* Proyek */ 
-    .project-grid { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
-      gap: 1.5rem; 
-    } 
+      .project-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+      }
 
-    .project-item { 
-      background: white; 
-      border-radius: 0.75rem; 
-      padding: 1.2rem; 
-      text-align: center; 
-      transition: transform 0.3s ease, box-shadow 0.3s ease; 
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
-    } 
+      .project-item img {
+        border-radius: 10px;
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
 
-    @media (prefers-color-scheme: dark) { 
-      .project-item { 
-        background: #1e293b; 
-      } 
-    } 
+      address {
+        background-color: rgba(255, 255, 255, 0.8);
+        border-left: 5px solid var(--pink-muda);
+        padding: 1rem;
+        border-radius: 10px;
+        font-style: normal;
+        text-align: center;
+      }
 
-    .project-item:hover { 
-      transform: translateY(-6px); 
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); 
-    } 
+      address a {
+        color: var(--text-dark);
+        text-decoration: none;
+        font-weight: 600;
+      }
 
-    .project-item img { 
-      max-width: 100%; 
-      border-radius: 0.5rem; 
-      margin-bottom: 1rem; 
-    } 
+      address a:hover {
+        color: #ff69b4;
+      }
 
-    /* Kontak */ 
-    address { 
-      font-style: normal; 
-      background: var(--secondary); 
-      color: white; 
-      padding: 1rem; 
-      border-radius: 0.75rem; 
-    } 
+      footer {
+        background-color: rgba(255, 255, 255, 0.85);
+        text-align: center;
+        padding: 1rem;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      }
 
-    address a { 
-      color: #facc15; 
-      text-decoration: none; 
-    } 
+      footer a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: bold;
+      }
 
-    /* Footer */ 
-    footer { 
-      text-align: center; 
-      padding: 1.5rem; 
-      background-color: var(--secondary); 
-      color: white; 
-      margin-top: 2rem; 
-    } 
+      footer a:hover {
+        color: #ff69b4;
+      }
+    </style>
+  </head>
 
-    footer nav { 
-      margin-top: 0.5rem; 
-    } 
+  <body>
+    <header>
+      <h1>Siti Triyana | Pengembang Web Pemula</h1>
+      <nav>
+        <ul>
+          <li><a href="#tentang">Tentang Saya</a></li>
+          <li><a href="#proyek">Proyek</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    footer a { 
-      color: var(--primary); 
-      text-decoration: none; 
-    } 
-  </style> 
-</head> 
-<body> 
-  <header> 
-    <h1>Siti Triyana | Pengembang Web Pemula</h1> 
-    <nav> 
-      <ul> 
-        <li><a href="#tentang">Tentang Saya</a></li> 
-        <li><a href="#proyek">Proyek</a></li> 
-        <li><a href="#kontak">Kontak</a></li> 
-      </ul> 
-    </nav> 
-  </header> 
+    <main>
+      <section id="hero">
+        <figure>
+          <img
+           src="img/myself.jpeg" alt="Foto Siti Triyana" style="width:250px; height:350px; border-radius:50%; object-fit:cover;" />
+          <figcaption>Hi, Saya adalah mahasiswa Pemrograman Web 1 yang antusias mengeksplorasi dunia HTML, CSS, dan JavaScript untuk membangun pengalaman web yang lebih memukau!</figcaption>
+        </figure>
+      </section>
 
-  <main> 
-    <!-- Hero Section --> 
-    <section id="hero"> 
-      <figure> 
-        <img 
-          src="fotoku.jpeg" 
-          alt="Foto diri Siti Triyana" 
-          width="500" 
-          height="500" 
-          loading="eager" 
-        /> 
-        <figcaption>Selamat datang! Saya adalah mahasiswa Pemrograman Web 1 yang bersemangat.</figcaption> 
-      </figure> 
-    </section> 
+      <section id="tentang">
+        <article>
+          <h2>Tentang Saya</h2>
+          <p>Saya Siti Triyana, seorang mahasiswa semester 3 di bidang Teknik Informatika. Materi yang saya kuasai saat ini meliputi <strong>HTML5 Semantik</strong>, <strong>CSS Flexbox</strong>, dan dasar-dasar <strong>JavaScript DOM Manipulation</strong>.</p>
+          <aside>
+            <h3>Keahlian Lain:</h3>
+            <ul>
+              <li>Desain Responsif</li>
+              <li>Git Version Control (Dasar)</li>
+            </ul>
+          </aside>
+        </article>
+      </section>
 
-    <!-- Tentang Saya --> 
-    <section id="tentang"> 
-      <article> 
-        <h2>Tentang Saya</h2> 
-        <p>Saya Siti Triyana, seorang mahasiswa semester 3 di bidang Teknik Informatika. Materi yang saya kuasai saat ini meliputi <strong>HTML5 Semantik</strong>, <strong>CSS Flexbox</strong>, dan dasar-dasar <strong>JavaScript DOM Manipulation</strong>.</p> 
-        <aside> 
-          <h3>Keahlian Lain:</h3> 
-          <ul> 
-            <li>Desain Responsif</li> 
-            <li>Git Version Control (Dasar)</li> 
-          </ul> 
-        </aside> 
-      </article> 
-    </section> 
-
-    <!-- Proyek --> 
-    <section id="proyek"> 
-      <h2>Portofolio Proyek</h2> 
-      <div class="project-grid"> 
-        <article class="project-item"> 
-          <h3>Website Statis Kampus</h3> 
-          <img 
-            src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=600" 
-            alt="Website kampus" 
-            width="300" 
-            height="200" 
-            loading="lazy" 
-          /> 
-          <p>Dibangun menggunakan HTML Semantik dan CSS untuk tata letak. Proyek ini mendemonstrasikan pemahaman dasar struktur web.</p> 
-        </article> 
-
-        <article class="project-item"> 
-          <h3>Kalkulator Interaktif</h3> 
-          <img 
-            src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=600" 
-            alt="Kalkulator sederhana" 
-            width="300" 
-            height="200" 
-            loading="lazy" 
-          /> 
-          <p>Menggunakan JavaScript untuk logika perhitungan dan manipulasi DOM untuk menampilkan hasil.</p> 
-        </article> 
-
-        <article class="project-item"> 
-          <h3>Landing Page Responsif</h3> 
-          <picture> 
-            <source srcset="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=60" type="image/webp" /> 
+      <section id="proyek">
+        <h2>Portofolio Proyek</h2>
+        <div class="project-grid">
+          <article class="project-item">
+            <h3>Website Statis Kampus</h3>
             <img 
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=60" 
-              alt="Landing page modern dengan desain responsif" 
-              width="300" 
-              height="200" 
-              loading="lazy" 
-            /> 
-          </picture> 
-          <p>Latihan desain responsif menggunakan Flexbox dan pengoptimalan layout modern.</p> 
-        </article>        
-      </div> 
-    </section> 
+              src="img/uhn.webp" 
+              alt="Website kampus" />
+            <p>Dibangun menggunakan HTML Semantik dan CSS untuk tata letak.</p>
+            <a href="https://harkatnegeri.ac.id/" target="_blank" class="btn-visit">🔗 Kunjungi Website</a>
+          </article>
+          
+          <article class="project-item">
+            <h3>Kalkulator Interaktif</h3>
+            <img src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Kalkulator sederhana" />
+            <p>Menggunakan JavaScript untuk logika perhitungan dan manipulasi DOM untuk menampilkan hasil.</p>
+          </article>
 
-    <!-- Kontak --> 
-    <section id="kontak"> 
-      <h2>Hubungi Saya</h2> 
-      <address> 
-        Email: <a href="mailto:sititriyana5@gmail.com">sititriyana5@gmail.com</a><br /> 
-        LinkedIn: <a href="https://linkedin.com/">/in/Siti-Triyana</a> 
-      </address> 
-    </section> 
-  </main> 
+          <article class="project-item">
+            <h3>Landing Page Responsif</h3>
+            <img src="img/ui landing.jpeg" alt="Landing page modern dengan desain responsif" />
+            <p>Latihan desain responsif menggunakan Flexbox dan pengoptimalan layout modern.</p>
+          </article>
+        </div>
+      </section>
 
-  <footer> 
-    <p><time datetime="2025-10-01">2025</time> &copy; Siti Triyana. Hak Cipta Dilindungi.</p> 
-    <nav><a href="#hero">⬆ Kembali ke Atas</a></nav> 
-  </footer> 
-</body> 
+      <section id="kontak">
+        <h2>Hubungi Saya</h2>
+        <address>
+          Email: <a href="https://mail.google.com/mail/?view=cm&to=sititriyana5@gmail.com">sititriyana5@gmail.com</a><br />
+          Instagram: <a href="https://instagram.com/annacnie/">Siti Triyana</a>
+        </address>
+      </section>
+    </main>
+
+    <footer>
+      <p><time datetime="2025-10-01">2025</time> &copy; Siti Triyana. Hak Cipta Dilindungi.</p>
+      <nav><a href="#hero">⬆ Kembali ke Atas</a></nav>
+    </footer>
+  </body>
 </html>
